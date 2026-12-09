@@ -31,6 +31,7 @@ import net.minecraft.client.renderer.MappableRingBuffer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -79,6 +80,22 @@ public class SpawnerHighlightClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (toggleKey.consumeClick()) {
 				enabled = !enabled;
+				if (client.player != null) {
+					Vec3 me = client.player.position();
+					int near = 0;
+					for (BlockPos pos : spawners) {
+						double dx = pos.getX() + 0.5 - me.x;
+						double dy = pos.getY() + 0.5 - me.y;
+						double dz = pos.getZ() + 0.5 - me.z;
+						if (dx * dx + dy * dy + dz * dz <= RADIUS_SQ) {
+							near++;
+						}
+					}
+					client.player.displayClientMessage(Component.literal(
+							"Спавнеры: " + (enabled ? "вкл" : "выкл")
+									+ " | загружено: " + spawners.size()
+									+ " | в радиусе 128: " + near), false);
+				}
 			}
 		});
 
