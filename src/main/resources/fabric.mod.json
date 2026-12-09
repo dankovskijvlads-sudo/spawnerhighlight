@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "spawnerhighlight",
+  "version": "${version}",
+  "name": "Spawner Highlight",
+  "description": "Highlights mob spawners within 128 blocks (toggle: U).",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.spawnerhighlight.SpawnerHighlightClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
